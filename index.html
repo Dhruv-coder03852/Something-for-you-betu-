@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Butkii 💕</title>
+  <style>
+    :root{
+      --bg1:#0f0f14; --bg2:#1a1a24; --pink:#ff7aa2; --rose:#ff9ec2; --white:#f8f8ff; --mint:#8ef6d2; --accent:#a78bfa;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--white); background: radial-gradient(1200px 600px at 80% -10%, #222, transparent), linear-gradient(165deg,var(--bg1),var(--bg2));
+      min-height:100svh; display:flex; align-items:center; justify-content:center; overflow-x:hidden;
+    }
+    .card{
+      width:min(840px, 92vw); padding:22px; border-radius:22px; background:rgba(255,255,255,0.04);
+      box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06);
+      backdrop-filter: blur(8px);
+    }
+    header{display:flex; align-items:center; gap:14px;}
+    header .dot{width:12px; height:12px; border-radius:999px; background:var(--rose); box-shadow:0 0 12px var(--rose)}
+    h1{font-size:clamp(20px,3.6vw,30px); margin:0}
+    .subtitle{opacity:.9; margin:.15rem 0 0; font-size:clamp(12px,2.2vw,14px); color:#d9d9ff}
+    .hero{margin:16px 0 10px; border-radius:18px; padding:24px; background:linear-gradient(135deg, rgba(167,139,250,.18), rgba(255,122,162,.16));}
+    .hero h2{margin:0 0 6px; font-size:clamp(20px,4.5vw,34px)}
+    .hero p{margin:.3rem 0 0; color:#ffe9f3}
+
+    /* Slides */
+    .slides{display:grid; grid-template-columns: 1fr; gap:12px;}
+    .slide{min-height:120px; border-radius:16px; padding:16px 14px; background:rgba(255,255,255,.05); border:1px dashed rgba(255,255,255,.17); display:none}
+    .slide.active{display:block}
+    .nav{display:flex; gap:10px; justify-content:space-between; margin-top:8px}
+    button{
+      background:linear-gradient(180deg, var(--rose), var(--pink)); color:#1a1020; font-weight:700; border:0; padding:12px 16px; border-radius:14px; cursor:pointer;
+      box-shadow:0 10px 20px rgba(255,122,162,.25);
+    }
+    button.ghost{background:transparent; color:#ffd3e5; border:1px solid rgba(255,255,255,.18); box-shadow:none}
+
+    /* Hug */
+    .hug{display:flex; align-items:center; gap:10px}
+    .hold{flex:1; padding:14px; border-radius:14px; font-weight:800; background:linear-gradient(90deg,var(--accent),var(--rose)); color:#160c2a}
+    .tiny{opacity:.85; font-size:12px}
+    .hug-gif{display:none; margin-top:12px; text-align:center;}
+    .hug-gif img{max-width:180px; border-radius:18px;}
+
+    footer{margin-top:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px; opacity:.9}
+    .pill{padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08)}
+    .music{display:flex; gap:8px; align-items:center}
+    .toggle{appearance:none; width:42px; height:24px; background:#444; border-radius:999px; position:relative; outline:none; cursor:pointer}
+    .toggle:checked{background:linear-gradient(90deg, var(--mint), var(--rose))}
+    .toggle:before{content:""; position:absolute; width:18px; height:18px; background:#fff; border-radius:999px; top:3px; left:3px; transition:.22s}
+    .toggle:checked:before{left:21px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <span class="dot"></span>
+      <div>
+        <h1>Hi Butkii, this one’s just for you ✨</h1>
+        <p class="subtitle">When calls get fewer, this page gives you a hug, anytime 💞</p>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Distance can’t shrink what I feel for you.</h2>
+      <p>Take a breath, press play, and read slowly. I’m right here. — Yours 💗</p>
+    </section>
+
+    <!-- Slides with messages -->
+    <section class="slides">
+      <div class="slide active">💌 Hii Butkii aaj tu garh jara h bdiya h  jate hi sabse pahle papa ko tight hug krna .. </div>
+      <div class="slide">haan tu garh jari h baat km hogi apni but ye mt soch ki bilkul hi nhi hogi hmari baat daily hogi vc or audio call dono .. 😘 or mein daily puchuga Kesa h Betu?</div>
+      <div class="slide">🎁 There’s a surprise for you!</div>
+      <div class="slide">🧩 jb bhi tujhe meri yaad aaye bss ye website dekh lena or haan mein hnesha tere sath hun .. tere dil mein bss 9 ko aara h tu ek tight hug or kiss dega mujhe .. </div>
+      <div class="slide">❤️ I love you babe.. you are a strong bacchu .. I'm always with you.. tu meri chinta mt kriyo mein ek dum thik hun papa ka dhyaan rakhna..or haan rona nhi h tu mera strong betu hna jb bhu mn kre msg krdena mein hun idhar or tu aayega 9 ko to dekhega mujhe ki mein ek dum  fit hun or teri hug or kiss milegi to ek dum thik ho jaunga betu.. love you betu .. i miss you more and dher sara pyaar ..</div>
+      <div class="nav">
+        <button class="ghost" id="prevBtn">◀ Prev</button>
+        <button id="nextBtn">Next ▶</button>
+      </div>
+    </section>
+
+    <!-- Hug section -->
+    <section class="hug-section" style="margin-top:16px;">
+      <h3>Hold for a virtual hug 🤗</h3>
+      <div class="hug">
+        <button class="hold" id="holdBtn">Press & hold …</button>
+      </div>
+      <div class="hug-gif" id="hugGif">
+        <img src="https://media.giphy.com/media/od5H3PmEG5EVq/giphy.gif" alt="Hug gif">
+      </div>
+      <p class="tiny">Keep holding till the bar fills — you’ll feel a lil vibration and see hearts everywhere. That’s me hugging you.</p>
+    </section>
+
+    <footer>
+      <div class="pill">Made with 💖 by Dhruvv</div>
+      <div class="music">
+        <label class="pill" for="toggleMusic">Soft music</label>
+        <input id="toggleMusic" class="toggle" type="checkbox" />
+        <audio id="player" loop>
+          <source src="butkii(3).mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Slides
+    const slides=document.querySelectorAll('.slide');
+    let cur=0;
+    function showSlide(i){
+      slides.forEach((s,idx)=>s.classList.toggle('active', idx===i));
+    }
+    document.getElementById('nextBtn').onclick=()=>{cur=(cur+1)%slides.length; showSlide(cur);}
+    document.getElementById('prevBtn').onclick=()=>{cur=(cur-1+slides.length)%slides.length; showSlide(cur);}
+
+    // Hug button
+    const holdBtn=document.getElementById('holdBtn');
+    const hugGif=document.getElementById('hugGif');
+    let holdTimer,pct=0,active=false;
+
+    function startHold(){
+      if(active) return; active=true; pct=0; holdBtn.textContent='Hugging… 0%';
+      holdTimer=setInterval(()=>{
+        pct=Math.min(100,pct+4);
+        holdBtn.textContent='Hugging… '+pct+'%';
+        if(pct>=100){
+          clearInterval(holdTimer); active=false; holdBtn.textContent='Hug delivered 💞';
+          hugGif.style.display="block";
+          setTimeout(()=>hugGif.style.display="none",4000);
+          if('vibrate' in navigator) navigator.vibrate([60,60,120]);
+        }
+      },80);
+    }
+    function endHold(){ if(active){ clearInterval(holdTimer); active=false; holdBtn.textContent='Press & hold …'; } }
+    ['mousedown','touchstart'].forEach(evt=>holdBtn.addEventListener(evt,startHold));
+    ['mouseup','mouseleave','touchend','touchcancel'].forEach(evt=>holdBtn.addEventListener(evt,endHold));
+
+    // Music toggle
+    const toggle=document.getElementById('toggleMusic');
+    const player=document.getElementById('player');
+    toggle.addEventListener('change',()=>{
+      if(toggle.checked){ player.volume=.4; player.play().catch(()=>{}); }
+      else{ player.pause(); player.currentTime=0; }
+    });
+  </script>
+</body>
+</html>
